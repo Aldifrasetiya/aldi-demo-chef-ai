@@ -1,0 +1,242 @@
+<!doctype html>
+<html
+  lang="id"
+  data-theme="light"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Ramadan Chef AI - Sahur & Buka Tanpa Bingung</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="assets/css/style.css"
+    />
+  </head>
+
+  <body>
+    <header class="container">
+      <div class="hero-content">
+        <div class="brand-badge">
+          <strong>🌙 Ramadan Chef AI</strong>
+        </div>
+        <h1>
+          Bingung Sahur Masak Apa? <br /><span class="highlight"
+            >Tanya AI Aja!</span
+          >
+        </h1>
+        <p>
+          Masukkan bahan yang ada di kulkasmu, pilih mood masak, dan biarkan AI
+          meracik resep spesial untuk Sahur & Buka Puasa.
+        </p>
+      </div>
+    </header>
+
+    <main
+      class="container"
+      style="margin-bottom: 0; margin-top: 0"
+    >
+      <div class="grid">
+        <section>
+          <article class="input-card">
+            <header>
+              <h3>🍳 Isi Kulkas & Mood</h3>
+            </header>
+            <form id="recipeForm">
+              <label for="ingredients">
+                Bahan yang tersedia (pisahkan dengan koma/baris baru)
+                <textarea
+                  id="ingredients"
+                  rows="5"
+                  placeholder="Contoh: Telur, sosis, nasi sisa, kecap, bawang merah..."
+                  required
+                ></textarea>
+              </label>
+
+              <label for="mood">
+                Mood Masak Hari Ini
+                <select
+                  id="mood"
+                  required
+                >
+                  <option
+                    value=""
+                    selected
+                    disabled
+                  >
+                    Pilih mood masak...
+                  </option>
+                  <option value="sahur-satset">
+                    ⚡ Sahur Sat-set (Max 15 menit)
+                  </option>
+                  <option value="buka-hemat">💸 Buka Puasa Hemat</option>
+                  <option value="sehat-kuat">💪 Menu Sehat & Kuat Puasa</option>
+                  <option value="takjil-manis">🍬 Takjil Manis & Segar</option>
+                </select>
+              </label>
+
+              <button
+                type="submit"
+                id="generateBtn"
+                class="contrast"
+              >
+                <span class="btn-text">✨ Racik Resep Sekarang</span>
+                <span
+                  class="btn-loading"
+                  style="display: none"
+                  ><i class="fas fa-circle-notch fa-spin"></i> Meracik...</span
+                >
+              </button>
+            </form>
+          </article>
+        </section>
+
+        <section
+          id="recipeResult"
+          class="recipe-container"
+          style="display: none"
+        >
+          <article class="recipe-card">
+            <header class="recipe-header">
+              <div class="recipe-meta">
+                <span class="badge time"
+                  ><i class="fas fa-clock"></i>
+                  <span id="recipeTime">15 Min</span></span
+                >
+                <span class="badge mood"
+                  ><i class="fas fa-magic"></i>
+                  <span id="recipeMood">Sat-set</span></span
+                >
+              </div>
+              <h2 id="recipeTitle">Nasi Goreng Sahur Kilat</h2>
+            </header>
+
+            <div class="recipe-body">
+              <div class="recipe-section">
+                <h4>🛒 Bahan-bahan:</h4>
+                <ul id="recipeIngredients"></ul>
+              </div>
+
+              <div class="recipe-section">
+                <h4>👩‍🍳 Cara Membuat:</h4>
+                <ol id="recipeSteps"></ol>
+              </div>
+            </div>
+
+            <footer class="recipe-footer">
+              <button
+                id="shareBtn"
+                class="secondary outline"
+              >
+                <i class="fab fa-whatsapp"></i> Bagikan ke Keluarga
+              </button>
+            </footer>
+          </article>
+        </section>
+
+        <section
+          id="emptyState"
+          class="empty-state"
+        >
+          <article>
+            <div style="text-align: center; color: var(--muted-color)">
+              <i
+                class="fas fa-utensils fa-3x"
+                style="margin-bottom: 1rem; opacity: 0.5"
+              ></i>
+              <p>Resepmu akan muncul di sini.</p>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- Section baru: Galeri Inspirasi -->
+      <section
+        id="gallery"
+        class="container"
+      >
+        <h3 style="text-align: center; margin-bottom: 2rem">
+          ✨ Inspirasi Menu Ramadan
+        </h3>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1541518763669-27fef04b14ea?auto=format&fit=crop&w=800&q=80"
+              alt="Menu Sahur 1"
+            />
+            <div class="gallery-caption">Sahur Sehat</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1565557623262-b51c2513a69a?auto=format&fit=crop&w=800&q=80"
+              alt="Menu Buka 2"
+            />
+            <div class="gallery-caption">Buka Puasa Ceria</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?auto=format&fit=crop&w=800&q=80"
+              alt="Menu Takjil 3"
+            />
+            <div class="gallery-caption">Takjil Manis</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section baru: Keunggulan AI -->
+      <section
+        id="features"
+        class="container"
+      >
+        <div class="grid">
+          <div class="feature-card">
+            <i class="fas fa-bolt fa-2x"></i>
+            <h4>Super Cepat</h4>
+            <p>Resep jadi dalam hitungan detik untuk sahur yang mepet.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-leaf fa-2x"></i>
+            <h4>Bahan Sehat</h4>
+            <p>AI memprioritaskan nutrisi agar puasa tetap kuat seharian.</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-wallet fa-2x"></i>
+            <h4>Hemat Budget</h4>
+            <p>Maksimalkan bahan yang ada di kulkas tanpa belanja lagi.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="container"
+      style="text-align: center; font-size: 0.8rem; opacity: 0.7"
+    >
+      <small>Dibuat dengan ❤️ untuk Ramadan 2026 • Powered by Gemini AI</small
+      ><br />
+      <a
+        href="guide.html"
+        style="
+          color: var(--primary);
+          text-decoration: underline;
+          margin-top: 10px;
+          display: inline-block;
+        "
+        >📖 Lihat Guide Book Penggunaan AI</a
+      >
+    </footer>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>
